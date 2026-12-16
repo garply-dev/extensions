@@ -4,7 +4,7 @@
     {
       "id": "sentry",
       "name": "Sentry",
-      "version": "1",
+      "version": "2",
       "description": "Sentry's command-line tool, sentry-cli, in every session: its issues, projects and releases for your organisation, on sentry.io or a self-hosted Sentry, with an auth token Garply fetches when the command runs.",
       "runs_on": [
         "desktop",
@@ -12,7 +12,7 @@
       ],
       "category": "observability",
       "path": "extensions/sentry",
-      "digest": "cdd889ddaf797f9824ee25998cd5c751c6a5ce476abfaf8681ef4b291ff55b5b",
+      "digest": "0e275c7f8854003abee7c326ed48ce8d986207727239b91ed4843169814cef8c",
       "min_garply": "0.7.0",
       "state": "listed",
       "reason": null
