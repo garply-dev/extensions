@@ -1,0 +1,7 @@
+# The categories an extension's `category` may name, and the title Garply shows for each.
+categories:
+  registries: Registries
+  cloud: Cloud
+  code-quality: Code quality
+  observability: Observability
+  agent-tools: Agent tools

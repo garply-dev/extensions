@@ -1,0 +1,8 @@
+# What this catalogue's maintainers decided about each extension. Only maintainers edit this file.
+#
+# state: listed     - shown to every Garply
+#        unlisted   - in the repository, not shown (an extension with no entry is unlisted too)
+#        withdrawn  - stopped on every Garply that enabled it; needs a `reason`, which Garply shows
+extensions:
+  sentry:
+    state: listed

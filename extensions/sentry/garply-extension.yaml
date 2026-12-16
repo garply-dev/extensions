@@ -1,0 +1,49 @@
+id: sentry
+name: Sentry
+version: "1"
+description: >-
+  Sentry's command-line tool, sentry-cli, in every session: its issues, projects and releases
+  for your organisation, on sentry.io or a self-hosted Sentry, with an auth token Garply fetches
+  when the command runs.
+runs_on: [desktop, hosted]
+category: observability
+options:
+  org:
+    type: string
+    description: "The organisation's slug, as in https://sentry.io/organizations/SLUG/"
+    required: true
+  project:
+    type: string
+    description: "The project's slug, if sessions mostly work with one project (optional)"
+  url:
+    type: url
+    description: "Where Sentry is: https://sentry.io/ or the address of a self-hosted Sentry"
+    default: https://sentry.io/
+credentials:
+  token:
+    kind: token
+    description: >-
+      A Sentry auth token (User settings → Auth Tokens, or an internal integration's token) with
+      the scopes the sessions need: org:read, project:read and event:read to look at issues,
+      and project:releases to manage releases
+session:
+  env:
+    SENTRY_ORG: "{options.org}"
+    SENTRY_URL: "{options.url}"
+  wrap:
+    - command: sentry-cli
+      env:
+        SENTRY_AUTH_TOKEN: token
+agent:
+  knowledge: |
+    Sentry at {options.url} (organisation `{options.org}`; the default project, when one is set,
+    is `{options.project}`). `SENTRY_ORG` and `SENTRY_URL` are set in the environment, and
+    `sentry-cli` is wrapped (`{home}/.garply/bin`) so that each run gets `SENTRY_AUTH_TOKEN` from
+    Garply: the token is never in a file or in the environment outside that command. The
+    extension wraps `sentry-cli`; it does not install it.
+
+    `sentry-cli issues list --project PROJECT` lists a project's unresolved issues,
+    `sentry-cli projects list` the organisation's projects, and `sentry-cli releases list` its
+    releases. The token acts as the person who made it, with the scopes they gave it. A 401 or
+    403 means the token is not set up, has expired or lacks a scope: `garply credential
+    {instance}/token > /dev/null` says why (it prints nothing on success).
