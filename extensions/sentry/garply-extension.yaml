@@ -1,6 +1,6 @@
 id: sentry
 name: Sentry
-version: "1"
+version: "2"
 description: >-
   Sentry's command-line tool, sentry-cli, in every session: its issues, projects and releases
   for your organisation, on sentry.io or a self-hosted Sentry, with an auth token Garply fetches
@@ -36,8 +36,8 @@ session:
         SENTRY_AUTH_TOKEN: token
 agent:
   knowledge: |
-    Sentry at {options.url} (organisation `{options.org}`; the default project, when one is set,
-    is `{options.project}`). `SENTRY_ORG` and `SENTRY_URL` are set in the environment, and
+    Sentry at {options.url}, organisation `{options.org}`. Default project (blank when none is
+    set): `{options.project}`. `SENTRY_ORG` and `SENTRY_URL` are set in the environment, and
     `sentry-cli` is wrapped (`{home}/.garply/bin`) so that each run gets `SENTRY_AUTH_TOKEN` from
     Garply: the token is never in a file or in the environment outside that command. The
     extension wraps `sentry-cli`; it does not install it.
