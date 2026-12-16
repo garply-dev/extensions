@@ -1,10 +1,10 @@
 id: sentry
 name: Sentry
-version: "3"
+version: "4"
 description: >-
-  Sentry's command-line tool, sentry-cli, in every session: its issues, projects and releases
-  for your organisation, on sentry.io or a self-hosted Sentry, with an auth token Garply fetches
-  when the command runs.
+  Sentry's command-line tool, `sentry` (formerly `sentry-cli`), in every session: its issues,
+  projects and releases for your organisation, on sentry.io or a self-hosted Sentry, with an auth
+  token Garply fetches when the command runs.
 runs_on: [desktop, hosted]
 category: observability
 options:
@@ -31,6 +31,9 @@ session:
     SENTRY_ORG: "{options.org}"
     SENTRY_URL: "{options.url}"
   wrap:
+    - command: sentry
+      env:
+        SENTRY_AUTH_TOKEN: token
     - command: sentry-cli
       env:
         SENTRY_AUTH_TOKEN: token
@@ -38,15 +41,21 @@ agent:
   knowledge: |
     Sentry at {options.url}, organisation `{options.org}`. Default project (blank when none is
     set): `{options.project}`. `SENTRY_ORG` and `SENTRY_URL` are set in the environment, and
-    `sentry-cli` is wrapped (`{home}/.garply/bin`) so that each run gets `SENTRY_AUTH_TOKEN` from
-    Garply: the token is never in a file or in the environment outside that command. The
-    extension wraps `sentry-cli`; it does not install it, and Garply's session image does not
-    include it. When `sentry-cli` is not found, `npm install -g @sentry/cli` installs it into
-    `~/.local/bin` (no root needed; it stays in this session's home); the wrapper finds it there
+    `sentry` is wrapped (`{home}/.garply/bin`) so that each run gets `SENTRY_AUTH_TOKEN` from
+    Garply: the token is never in a file or in the environment outside that command. `sentry-cli`,
+    the command's old name, is wrapped the same way.
+
+    The extension wraps the command; it does not install it, and Garply's session image does not
+    include it. When `sentry` is not found, `npm install -g @sentry/cli` installs it into
+    `~/.local/bin` (no root needed; it stays in this session's home), where the wrapper finds it
     on the `PATH` and runs it with the token.
 
-    `sentry-cli issues list --project PROJECT` lists a project's unresolved issues,
-    `sentry-cli projects list` the organisation's projects, and `sentry-cli releases list` its
-    releases. The token acts as the person who made it, with the scopes they gave it. A 401 or
-    403 means the token is not set up, has expired or lacks a scope: `garply credential
-    {instance}/token > /dev/null` says why (it prints nothing on success).
+    `sentry issue list ORG/PROJECT` lists a project's issues (`-q` takes a Sentry search query,
+    `-n` a limit), `sentry project list` the organisation's projects, and `sentry release
+    list ORG/PROJECT` its releases. Add `--json` (with `--fields a,b` to choose the fields) for
+    output a program can read; `sentry help COMMAND` lists a command's flags and `sentry help`
+    its commands. `sentry-cli` in its older syntax is accepted and prints a deprecation notice.
+    The token acts as the person who made it, with the scopes they gave it. A 401 or 403 means
+    the token is not set up, has expired or lacks a scope: `garply credential {instance}/token >
+    /dev/null` says why (it prints nothing on success), and `sentry auth status` shows what the
+    command sees.
