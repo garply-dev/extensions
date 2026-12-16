@@ -1,0 +1,43 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # The one place that says which release of Garply's checker this catalogue is checked with.
+  # Raise it to use a newer checker; the index records the oldest Garply each extension needs.
+  GARPLY_VERSION: "0.7.0"
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Download the checker
+        run: |
+          base="https://github.com/wildhemp/garply-site/releases/download/v${GARPLY_VERSION}"
+          asset="garply-extension-linux-x86_64.tar.gz"
+          dir="$RUNNER_TEMP/checker"
+          mkdir -p "$dir"
+          curl --fail --silent --show-error --location --output "$dir/$asset" "$base/$asset"
+          curl --fail --silent --show-error --location --output "$dir/$asset.sha256" "$base/$asset.sha256"
+          (cd "$dir" && sha256sum --check "$asset.sha256")
+          tar -C "$dir" -xzf "$dir/$asset" garply-extension
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Check each extension
+        run: |
+          garply-extension --version
+          garply-extension check extensions/*
+
+      - name: Check the index is current
+        run: garply-extension index . --check
