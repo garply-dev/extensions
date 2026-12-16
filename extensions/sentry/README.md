@@ -13,4 +13,7 @@ Gives every Garply session `sentry-cli`, set up for your Sentry organisation.
 - **Writes:** nothing in your home. It sets `SENTRY_ORG` and `SENTRY_URL` in the session's
   environment and adds a wrapper for `sentry-cli`.
 - **Talks to:** the Sentry address you set, and nothing else.
-- **Does not:** install `sentry-cli`; use it from an environment that has it.
+- **Does not:** install `sentry-cli`, which Garply's session image does not include. Where it is
+  missing, the extension's notes tell the agent to run `npm install -g @sentry/cli` (it installs
+  into the session's `~/.local/bin`, without root, and the wrapper finds it there). To have it in
+  every session, add it to your Garply environment.
