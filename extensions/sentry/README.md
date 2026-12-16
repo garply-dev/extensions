@@ -1,0 +1,16 @@
+# Sentry
+
+Gives every Garply session `sentry-cli`, set up for your Sentry organisation.
+
+- **Works with:** sentry.io and self-hosted Sentry.
+- **Runs on:** Garply Desktop and the hosted service.
+- **You set:** your organisation's slug; optionally a default project and the address of a
+  self-hosted Sentry (it defaults to `https://sentry.io/`).
+- **Credential:** a Sentry auth token (kind `token`), which you give Garply once. It is never
+  written to a file: `sentry-cli` is wrapped so that each run gets it as `SENTRY_AUTH_TOKEN`.
+  Give the token only the scopes the sessions need (`org:read`, `project:read` and `event:read`
+  to look at issues; add `project:releases` to manage releases).
+- **Writes:** nothing in your home. It sets `SENTRY_ORG` and `SENTRY_URL` in the session's
+  environment and adds a wrapper for `sentry-cli`.
+- **Talks to:** the Sentry address you set, and nothing else.
+- **Does not:** install `sentry-cli`; use it from an environment that has it.

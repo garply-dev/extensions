@@ -1,0 +1,8 @@
+# Every change needs a code owner's approval.
+*                 @wildhemp
+
+# What is listed, the categories and the repository's own rules are the maintainers' alone.
+# (An extension's author can be added as a co-owner of their folder: see CONTRIBUTING.md.)
+/catalogue.yaml   @wildhemp
+/categories.yaml  @wildhemp
+/.github/         @wildhemp
